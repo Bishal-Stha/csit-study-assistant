@@ -10,6 +10,7 @@ A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves pa
 - `app/answer.py`: refusal threshold gate, deterministic grounded extractive responder (default) plus optional Ollama/OpenAI-compatible endpoint support, and `verify_citations` post-checker.
 - `app/main.py`: FastAPI endpoints (`GET /health`, `GET /documents`, `POST /ingest`, `POST /ask`).
 - `eval/questions.jsonl` & `eval/run_eval.py`: 36-question evaluation set (24 in-scope, 12 out-of-scope) with refusal threshold sweep saving `eval/results.json` and `eval/results.txt`.
+- `tests/` & `.github/workflows/ci.yml`: 16 pytest checks (page metadata, scanned PDF errors, SHA-256 deduplication, filter isolation, citation stripping, refusals, API endpoints, and eval regression) plus CI.
 
 ## Evaluation Snapshot (`REFUSAL_THRESHOLD=0.14`)
 
@@ -18,8 +19,6 @@ A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves pa
 - Out-of-scope refusal recall: 11/12 (91.7%)
 - False refusal rate: 1/24 (4.2%)
 - Invalid/hallucinated citations: 0
-
-Run `python eval/run_eval.py` to reproduce.
 
 ## Corpus Rights
 
