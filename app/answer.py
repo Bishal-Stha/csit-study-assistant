@@ -107,63 +107,73 @@ def verify_citations(
 def _extractive_synthesize(
     question: str,
     retrieved_chunks: list[dict[str, Any]],
-    max_sentences: int = 3,
+    max_chunks: int = 2,
+    max_sentences: int = 5,
 ) -> str:
-    """Select the highest-overlap sentences from retrieved chunks and cite exact pages."""
+    """Return a contiguous, grounded excerpt from the best-matching chunk(s).
+
+    Keeping adjacent sentences together avoids orphan lead-in lines such as
+    "A process moves through five states." without the states that follow.
+    Every excerpt carries its exact [doc, p.N] citation.
+    """
     q_tokens = set(_tokenize(question))
-    scored_sentences: list[tuple[float, int, str, str, int]] = []
-    seen_norm: set[str] = set()
-    seq = 0
+    top_score = float(retrieved_chunks[0]["score"])
+    selected_blocks: list[str] = []
+    used_sentences: set[str] = set()
+    total_sentences = 0
 
-    for chunk in retrieved_chunks:
+    for rank, chunk in enumerate(retrieved_chunks[:max_chunks]):
+        # Only include a second chunk if it is close enough to the top match to add value.
+        if rank > 0 and float(chunk["score"]) < top_score * 0.65:
+            continue
+
         body = _strip_pdf_boilerplate(chunk["text"])
-        sentences = re.split(r"(?<=[.!?])\s+", body)
-        for sent in sentences:
-            sent = sent.strip()
-            # Skip short fragments or bare heading lines
-            if len(sent) < 28:
-                continue
-            norm = re.sub(r"\W+", "", sent.lower())
-            if norm in seen_norm:
-                continue
-            seen_norm.add(norm)
+        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", body) if len(s.strip()) >= 20]
+        if not sentences:
+            snippet = body[:360].rstrip()
+            if snippet:
+                selected_blocks.append(f"{snippet} [{chunk['doc']}, p.{int(chunk['page'])}]")
+            continue
 
+        # Score each sentence inside the chunk so we anchor on the most relevant point.
+        sent_scores: list[tuple[int, float]] = []
+        for idx, sent in enumerate(sentences):
             s_tokens = set(_tokenize(sent))
-            if not s_tokens:
-                continue
-
             overlap = len(q_tokens & s_tokens)
-            q_cov = overlap / max(len(q_tokens), 1)
-            # Combine lexical overlap, query coverage, and retriever chunk score.
-            score = (0.55 * q_cov) + (0.45 * float(chunk["score"]))
-            if overlap > 0:
-                score += 0.15
-            # Light preference for crisp, self-contained definitions over clipped tails.
-            if sent.endswith("."):
-                score += 0.03
-            scored_sentences.append((score, seq, sent, chunk["doc"], int(chunk["page"])))
-            seq += 1
+            cov = overlap / max(len(q_tokens), 1)
+            sent_scores.append((idx, cov))
 
-    if not scored_sentences:
+        best_idx = max(sent_scores, key=lambda pair: (pair[1], -pair[0]))[0]
+        remaining = max(1, max_sentences - total_sentences)
+        # Prefer starting at the best-matching sentence and keeping following sentences together.
+        # If the best sentence is near the end, include one preceding sentence for context.
+        window_size = min(len(sentences), remaining, 4 if rank == 0 else 2)
+        start = best_idx
+        if start + window_size > len(sentences):
+            start = max(0, len(sentences) - window_size)
+
+        chosen_sents: list[str] = []
+        for sent in sentences[start : start + window_size]:
+            norm = re.sub(r"\W+", "", sent.lower())
+            if norm in used_sentences:
+                continue
+            used_sentences.add(norm)
+            chosen_sents.append(sent)
+
+        if chosen_sents:
+            total_sentences += len(chosen_sents)
+            block_text = " ".join(chosen_sents)
+            selected_blocks.append(f"{block_text} [{chunk['doc']}, p.{int(chunk['page'])}]")
+
+        if total_sentences >= max_sentences:
+            break
+
+    if not selected_blocks:
         top = retrieved_chunks[0]
-        snippet = _strip_pdf_boilerplate(top["text"])[:280].rstrip()
-        return f"{snippet} [{top['doc']}, p.{top['page']}]"
+        snippet = _strip_pdf_boilerplate(top["text"])[:320].rstrip()
+        return f"{snippet} [{top['doc']}, p.{int(top['page'])}]"
 
-    scored_sentences.sort(key=lambda item: (-item[0], item[1]))
-    chosen = scored_sentences[:max_sentences]
-
-    # Prefer at least one sentence from the highest-ranked chunk for strong citation fidelity.
-    top_doc, top_page = retrieved_chunks[0]["doc"], int(retrieved_chunks[0]["page"])
-    if not any(item[3] == top_doc and item[4] == top_page for item in chosen):
-        top_candidate = next(
-            (item for item in scored_sentences if item[3] == top_doc and item[4] == top_page),
-            None,
-        )
-        if top_candidate is not None:
-            chosen = [top_candidate, *chosen[: max_sentences - 1]]
-
-    lines = [f"{sent} [{doc}, p.{page}]" for _, _, sent, doc, page in chosen]
-    return "\n\n".join(lines)
+    return "\n\n".join(selected_blocks)
 
 
 def _build_llm_messages(question: str, retrieved_chunks: list[dict[str, Any]]) -> list[dict[str, str]]:

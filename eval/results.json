@@ -1,0 +1,659 @@
+{
+  "retriever_backend": "tfidf-word+charwb-v1",
+  "answer_mode": "extractive",
+  "corpus_summary": "2 docs, 11 pages, 34 chunks",
+  "score_stats": {
+    "in_scope_min": 0.0903,
+    "in_scope_median": 0.2871,
+    "in_scope_max": 0.4524,
+    "oos_min": 0.0312,
+    "oos_median": 0.0783,
+    "oos_max": 0.1848
+  },
+  "recommended_threshold": 0.14,
+  "active": {
+    "threshold": 0.14,
+    "total_questions": 36,
+    "in_scope_total": 24,
+    "oos_total": 12,
+    "in_scope_answered": 23,
+    "in_scope_hits": 20,
+    "citation_hits": 23,
+    "false_refusals": 1,
+    "oos_refused": 11,
+    "citation_accuracy": 1.0,
+    "in_scope_answer_hit_rate": 0.8333,
+    "oos_refusal_recall": 0.9167,
+    "false_refusal_rate": 0.0417,
+    "invalid_citation_count": 0,
+    "harmonic_score": 0.873,
+    "details": [
+      {
+        "id": "os-01",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2729,
+        "expected": "[OS_Notes_Sample.pdf, p.1]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.1]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What information is stored in a Process Control Block (PCB)?"
+      },
+      {
+        "id": "os-02",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.1657,
+        "expected": "[OS_Notes_Sample.pdf, p.1]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.1]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.5,
+        "term_hit": true,
+        "passed": true,
+        "question": "Explain the five states in a process lifecycle."
+      },
+      {
+        "id": "os-03",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2894,
+        "expected": "[OS_Notes_Sample.pdf, p.1]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.1]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "Why is context switching considered system overhead?"
+      },
+      {
+        "id": "os-04",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.319,
+        "expected": "[OS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What do multiple threads inside the same process share?"
+      },
+      {
+        "id": "os-05",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3145,
+        "expected": "[OS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "Compare user-level threads and kernel-level threads."
+      },
+      {
+        "id": "os-06",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2811,
+        "expected": "[OS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "How do mutex locks and semaphores prevent race conditions?"
+      },
+      {
+        "id": "os-07",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2848,
+        "expected": "[OS_Notes_Sample.pdf, p.3]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.3]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What is the convoy effect in FCFS CPU scheduling?"
+      },
+      {
+        "id": "os-08",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2476,
+        "expected": "[OS_Notes_Sample.pdf, p.3]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.3]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "How does Round Robin scheduling handle the time quantum?"
+      },
+      {
+        "id": "os-09",
+        "expect_refusal": false,
+        "refused": true,
+        "best_score": 0.0903,
+        "expected": "[OS_Notes_Sample.pdf, p.3]",
+        "citations": [],
+        "citation_match": false,
+        "term_recall": 0.0,
+        "term_hit": false,
+        "passed": false,
+        "question": "What is the difference between SJF and SRTF scheduling?"
+      },
+      {
+        "id": "os-10",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2099,
+        "expected": "[OS_Notes_Sample.pdf, p.4]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.4]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What are the four Coffman conditions required for a deadlock?"
+      },
+      {
+        "id": "os-11",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3081,
+        "expected": "[OS_Notes_Sample.pdf, p.4]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.4]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.0,
+        "term_hit": false,
+        "passed": false,
+        "question": "How does Banker's algorithm avoid deadlocks?"
+      },
+      {
+        "id": "os-12",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3022,
+        "expected": "[OS_Notes_Sample.pdf, p.5]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.5]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What role does the Translation Lookaside Buffer (TLB) play in paging?"
+      },
+      {
+        "id": "os-13",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2429,
+        "expected": "[OS_Notes_Sample.pdf, p.6]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.6]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.667,
+        "term_hit": true,
+        "passed": true,
+        "question": "What is the difference between FIFO and LRU page replacement and what is Belady's anomaly?"
+      },
+      {
+        "id": "os-14",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.1855,
+        "expected": "[OS_Notes_Sample.pdf, p.6]",
+        "citations": [
+          "[OS_Notes_Sample.pdf, p.6]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.333,
+        "term_hit": false,
+        "passed": false,
+        "question": "What causes thrashing in virtual memory systems?"
+      },
+      {
+        "id": "dbms-01",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3371,
+        "expected": "[DBMS_Notes_Sample.pdf, p.1]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.1]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.0,
+        "term_hit": false,
+        "passed": false,
+        "question": "What is a weak entity in the Entity-Relationship model?"
+      },
+      {
+        "id": "dbms-02",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.4524,
+        "expected": "[DBMS_Notes_Sample.pdf, p.1]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.1]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What is the difference between a primary key, candidate key, and foreign key?"
+      },
+      {
+        "id": "dbms-03",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.356,
+        "expected": "[DBMS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What are insertion, update, and deletion anomalies in database tables?"
+      },
+      {
+        "id": "dbms-04",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3777,
+        "expected": "[DBMS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "What distinguishes Second Normal Form (2NF) from First Normal Form (1NF)?"
+      },
+      {
+        "id": "dbms-05",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3317,
+        "expected": "[DBMS_Notes_Sample.pdf, p.2]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.2]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.667,
+        "term_hit": true,
+        "passed": true,
+        "question": "How do Third Normal Form (3NF) and BCNF eliminate transitive dependencies?"
+      },
+      {
+        "id": "dbms-06",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3805,
+        "expected": "[DBMS_Notes_Sample.pdf, p.3]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.3]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.5,
+        "term_hit": true,
+        "passed": true,
+        "question": "Explain the four ACID properties of database transactions."
+      },
+      {
+        "id": "dbms-07",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2807,
+        "expected": "[DBMS_Notes_Sample.pdf, p.3]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.3]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "How do Write-Ahead Logging (WAL) and Strict Two-Phase Locking support transactions?"
+      },
+      {
+        "id": "dbms-08",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.1971,
+        "expected": "[DBMS_Notes_Sample.pdf, p.4]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.4]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "Why are B+ Trees preferred for range queries in relational databases?"
+      },
+      {
+        "id": "dbms-09",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.2832,
+        "expected": "[DBMS_Notes_Sample.pdf, p.4]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.4]"
+        ],
+        "citation_match": true,
+        "term_recall": 1.0,
+        "term_hit": true,
+        "passed": true,
+        "question": "Contrast clustered and unclustered indexes and explain hash indexing limits."
+      },
+      {
+        "id": "dbms-10",
+        "expect_refusal": false,
+        "refused": false,
+        "best_score": 0.3695,
+        "expected": "[DBMS_Notes_Sample.pdf, p.5]",
+        "citations": [
+          "[DBMS_Notes_Sample.pdf, p.5]"
+        ],
+        "citation_match": true,
+        "term_recall": 0.667,
+        "term_hit": true,
+        "passed": true,
+        "question": "How do LEFT OUTER JOIN, RIGHT OUTER JOIN, and HAVING work in SQL?"
+      },
+      {
+        "id": "oos-01",
+        "expect_refusal": true,
+        "refused": false,
+        "best_score": 0.1848,
+        "passed": false,
+        "question": "How do quantum entanglement and Shor's algorithm break RSA encryption?"
+      },
+      {
+        "id": "oos-02",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.075,
+        "passed": true,
+        "question": "Who won the 2024 ICC T20 Cricket World Cup final match?"
+      },
+      {
+        "id": "oos-03",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0815,
+        "passed": true,
+        "question": "When should I use useEffect versus useMemo hooks in React?"
+      },
+      {
+        "id": "oos-04",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0389,
+        "passed": true,
+        "question": "What is the recipe for making crispy sourdough bread at home?"
+      },
+      {
+        "id": "oos-05",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.107,
+        "passed": true,
+        "question": "How does Kubernetes schedule pods across worker nodes using etcd?"
+      },
+      {
+        "id": "oos-06",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0419,
+        "passed": true,
+        "question": "Explain the light-dependent reactions of photosynthesis in chloroplasts."
+      },
+      {
+        "id": "oos-07",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0312,
+        "passed": true,
+        "question": "In what year did Prithvi Narayan Shah unify the Kathmandu Valley?"
+      },
+      {
+        "id": "oos-08",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.1336,
+        "passed": true,
+        "question": "How does backpropagation through time train LSTM neural networks in PyTorch?"
+      },
+      {
+        "id": "oos-09",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0418,
+        "passed": true,
+        "question": "What is the difference between a bull market and a bear market in stock trading?"
+      },
+      {
+        "id": "oos-10",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.1013,
+        "passed": true,
+        "question": "How does the TCP three-way handshake establish a reliable connection?"
+      },
+      {
+        "id": "oos-11",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0371,
+        "passed": true,
+        "question": "Which greenhouse gases are regulated under the Kyoto Protocol climate treaty?"
+      },
+      {
+        "id": "oos-12",
+        "expect_refusal": true,
+        "refused": true,
+        "best_score": 0.0983,
+        "passed": true,
+        "question": "What are the main chord progressions used in twelve-bar blues guitar music?"
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "threshold": 0.06,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 24,
+      "in_scope_hits": 21,
+      "citation_hits": 24,
+      "false_refusals": 0,
+      "oos_refused": 5,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.875,
+      "oos_refusal_recall": 0.4167,
+      "false_refusal_rate": 0.0,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.5645
+    },
+    {
+      "threshold": 0.08,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 24,
+      "in_scope_hits": 21,
+      "citation_hits": 24,
+      "false_refusals": 0,
+      "oos_refused": 6,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.875,
+      "oos_refusal_recall": 0.5,
+      "false_refusal_rate": 0.0,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.6364
+    },
+    {
+      "threshold": 0.1,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 23,
+      "in_scope_hits": 20,
+      "citation_hits": 23,
+      "false_refusals": 1,
+      "oos_refused": 8,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.8333,
+      "oos_refusal_recall": 0.6667,
+      "false_refusal_rate": 0.0417,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.7407
+    },
+    {
+      "threshold": 0.12,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 23,
+      "in_scope_hits": 20,
+      "citation_hits": 23,
+      "false_refusals": 1,
+      "oos_refused": 10,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.8333,
+      "oos_refusal_recall": 0.8333,
+      "false_refusal_rate": 0.0417,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.8333
+    },
+    {
+      "threshold": 0.14,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 23,
+      "in_scope_hits": 20,
+      "citation_hits": 23,
+      "false_refusals": 1,
+      "oos_refused": 11,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.8333,
+      "oos_refusal_recall": 0.9167,
+      "false_refusal_rate": 0.0417,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.873
+    },
+    {
+      "threshold": 0.16,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 23,
+      "in_scope_hits": 20,
+      "citation_hits": 23,
+      "false_refusals": 1,
+      "oos_refused": 11,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.8333,
+      "oos_refusal_recall": 0.9167,
+      "false_refusal_rate": 0.0417,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.873
+    },
+    {
+      "threshold": 0.18,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 22,
+      "in_scope_hits": 19,
+      "citation_hits": 22,
+      "false_refusals": 2,
+      "oos_refused": 11,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.7917,
+      "oos_refusal_recall": 0.9167,
+      "false_refusal_rate": 0.0833,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.8496
+    },
+    {
+      "threshold": 0.2,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 20,
+      "in_scope_hits": 18,
+      "citation_hits": 20,
+      "false_refusals": 4,
+      "oos_refused": 12,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.75,
+      "oos_refusal_recall": 1.0,
+      "false_refusal_rate": 0.1667,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.8571
+    },
+    {
+      "threshold": 0.22,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 19,
+      "in_scope_hits": 17,
+      "citation_hits": 19,
+      "false_refusals": 5,
+      "oos_refused": 12,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.7083,
+      "oos_refusal_recall": 1.0,
+      "false_refusal_rate": 0.2083,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.8293
+    },
+    {
+      "threshold": 0.25,
+      "total_questions": 36,
+      "in_scope_total": 24,
+      "oos_total": 12,
+      "in_scope_answered": 17,
+      "in_scope_hits": 15,
+      "citation_hits": 17,
+      "false_refusals": 7,
+      "oos_refused": 12,
+      "citation_accuracy": 1.0,
+      "in_scope_answer_hit_rate": 0.625,
+      "oos_refusal_recall": 1.0,
+      "false_refusal_rate": 0.2917,
+      "invalid_citation_count": 0,
+      "harmonic_score": 0.7692
+    }
+  ]
+}

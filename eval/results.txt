@@ -1,0 +1,38 @@
+CSIT Study Assistant - Evaluation Report
+============================================================
+Retriever backend : tfidf-word+charwb-v1
+Answer mode       : extractive
+Corpus            : 2 docs, 11 pages, 34 chunks
+Questions         : 36 (24 in-scope, 12 out-of-scope)
+Score distribution: in-scope min=0.0903 median=0.2871 max=0.4524
+                    out-of-scope min=0.0312 median=0.0783 max=0.1848
+
+Active Threshold (0.14)
+------------------------------------------------------------
+  Citation accuracy (answered in-scope) : 23/23 (100.0%)
+  In-scope answer hit rate              : 20/24 (83.3%)
+  Out-of-scope refusal recall           : 11/12 (91.7%)
+  False refusal rate                    : 1/24 (4.2%)
+  Invalid/hallucinated citations        : 0
+
+Threshold Sweep
+------------------------------------------------------------
+  Thr |  AnsHit |  CitAcc |  OOSRef |  FalseR | InvCit |   Harm
+------------------------------------------------------------
+ 0.06 |   87.5% |  100.0% |   41.7% |    0.0% |      0 |  0.565
+ 0.08 |   87.5% |  100.0% |   50.0% |    0.0% |      0 |  0.636
+ 0.10 |   83.3% |  100.0% |   66.7% |    4.2% |      0 |  0.741
+ 0.12 |   83.3% |  100.0% |   83.3% |    4.2% |      0 |  0.833
+ 0.14 |   83.3% |  100.0% |   91.7% |    4.2% |      0 |  0.873
+ 0.16 |   83.3% |  100.0% |   91.7% |    4.2% |      0 |  0.873
+ 0.18 |   79.2% |  100.0% |   91.7% |    8.3% |      0 |  0.850
+ 0.20 |   75.0% |  100.0% |  100.0% |   16.7% |      0 |  0.857
+ 0.22 |   70.8% |  100.0% |  100.0% |   20.8% |      0 |  0.829
+ 0.25 |   62.5% |  100.0% |  100.0% |   29.2% |      0 |  0.769
+
+Failures / Misses at threshold=0.14: 5
+  - [os-09] refused=True score=0.0903 expected=[OS_Notes_Sample.pdf, p.3] got=[] term_recall=0.0: What is the difference between SJF and SRTF scheduling?
+  - [os-11] refused=False score=0.3081 expected=[OS_Notes_Sample.pdf, p.4] got=['[OS_Notes_Sample.pdf, p.4]'] term_recall=0.0: How does Banker's algorithm avoid deadlocks?
+  - [os-14] refused=False score=0.1855 expected=[OS_Notes_Sample.pdf, p.6] got=['[OS_Notes_Sample.pdf, p.6]'] term_recall=0.333: What causes thrashing in virtual memory systems?
+  - [dbms-01] refused=False score=0.3371 expected=[DBMS_Notes_Sample.pdf, p.1] got=['[DBMS_Notes_Sample.pdf, p.1]'] term_recall=0.0: What is a weak entity in the Entity-Relationship model?
+  - [oos-01] OOS NOT refused (score=0.1848): How do quantum entanglement and Shor's algorithm break RSA encryption?
