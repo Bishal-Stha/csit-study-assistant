@@ -2,18 +2,19 @@
 
 A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves page-scoped passages from uploaded PDF notes, cites exact pages as `[doc, p.N]`, verifies every citation against the retrieved set, and refuses questions that are not supported by the provided notes.
 
-## What Is Built So Far
+## Current Modules
 
-- `scripts/generate_sample_pdfs.py`: generates two original, self-authored sample PDFs in `samples/`:
-  - `OS_Notes_Sample.pdf` (6 pages: processes, threads, scheduling, deadlocks, paging, virtual memory)
-  - `DBMS_Notes_Sample.pdf` (5 pages: ER model, normalization, ACID transactions, indexing, SQL joins)
-- `app/ingest.py`: extracts text per page with `pypdf`, chunks strictly within each page so citations never drift, rejects scanned/empty PDFs clearly, detects duplicate uploads by SHA-256 hash, and persists `data/index.json` and `data/manifest.json` atomically.
+- `scripts/generate_sample_pdfs.py`: generates two self-authored sample PDFs (`OS_Notes_Sample.pdf`, 6 pages; `DBMS_Notes_Sample.pdf`, 5 pages).
+- `app/ingest.py`: per-page PDF extraction, intra-page chunking, SHA-256 deduplication, scanned/empty PDF rejection, and atomic JSON index/manifest persistence.
+- `app/retrieve.py`: blended word (1-2 gram) + `char_wb` (3-5 gram) TF-IDF cosine retriever with subject/document filters and an optional `SentenceTransformerRetriever` hook.
+- `app/answer.py`: refusal threshold gate, deterministic grounded extractive responder (default) plus optional Ollama/OpenAI-compatible endpoint support, and `verify_citations` post-checker that strips any citation not in the retrieved chunks.
+- `app/main.py`: FastAPI endpoints (`GET /health`, `GET /documents`, `POST /ingest`, `POST /ask`).
 
-## Generate and Ingest Samples
+## Quick Start (Backend)
 
 ```bash
-python scripts/generate_sample_pdfs.py
 python -m app.ingest --samples --rebuild
+uvicorn app.main:app --reload
 ```
 
 ## Corpus Rights
