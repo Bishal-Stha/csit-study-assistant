@@ -1,39 +1,63 @@
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
-async function parseJsonOrThrow(response) {
+const NETWORK_ERROR_MESSAGE =
+  'Unable to reach the study assistant API. Please check your connection or ensure the backend service is running.';
+
+function normalizeError(err) {
+  const msg = err?.message || '';
+  if (
+    err instanceof TypeError ||
+    /failed to fetch|networkerror|load failed|fetch/i.test(msg)
+  ) {
+    return new Error(NETWORK_ERROR_MESSAGE);
+  }
+  return err instanceof Error ? err : new Error('An unexpected error occurred.');
+}
+
+async function requestJson(url, options) {
+  let response;
+  try {
+    response = await fetch(url, options);
+  } catch (err) {
+    throw normalizeError(err);
+  }
+
   let payload = null;
   try {
     payload = await response.json();
   } catch {
     payload = null;
   }
+
   if (!response.ok) {
-    const detail = payload?.detail || `Request failed (${response.status})`;
+    const detail =
+      payload?.detail ||
+      (response.status >= 500
+        ? `Server error (${response.status}). Please try again.`
+        : `Request failed (${response.status}).`);
     throw new Error(detail);
   }
+
   return payload;
 }
 
 export async function fetchHealth() {
-  const res = await fetch(`${API_BASE}/health`);
-  return parseJsonOrThrow(res);
+  return requestJson(`${API_BASE}/health`);
 }
 
 export async function fetchDocuments() {
-  const res = await fetch(`${API_BASE}/documents`);
-  return parseJsonOrThrow(res);
+  return requestJson(`${API_BASE}/documents`);
 }
 
 export async function askQuestion({ question, subject, doc }) {
   const body = { question };
   if (subject) body.subject = subject;
   if (doc) body.doc = doc;
-  const res = await fetch(`${API_BASE}/ask`, {
+  return requestJson(`${API_BASE}/ask`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   });
-  return parseJsonOrThrow(res);
 }
 
 export async function uploadPdf({ file, subject }) {
@@ -42,9 +66,8 @@ export async function uploadPdf({ file, subject }) {
   if (subject && subject.trim()) {
     form.append('subject', subject.trim());
   }
-  const res = await fetch(`${API_BASE}/ingest`, {
+  return requestJson(`${API_BASE}/ingest`, {
     method: 'POST',
     body: form,
   });
-  return parseJsonOrThrow(res);
 }
