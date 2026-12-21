@@ -1,5 +1,7 @@
 # CSIT Study Assistant
 
+**Live Demo:** https://csit-study-assistant.vercel.app
+
 A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves page-scoped passages from uploaded PDF notes, cites exact pages as `[doc, p.N]`, verifies every citation against the retrieved set, and refuses questions that are not supported by the provided notes.
 
 ## Architecture & Modules
