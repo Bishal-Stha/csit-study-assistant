@@ -11,6 +11,24 @@ A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves pa
 - `app/main.py`: FastAPI endpoints (`GET /health`, `GET /documents`, `POST /ingest`, `POST /ask`).
 - `eval/questions.jsonl` & `eval/run_eval.py`: 36-question evaluation set (24 in-scope, 12 out-of-scope) with refusal threshold sweep saving `eval/results.json` and `eval/results.txt`.
 - `tests/` & `.github/workflows/ci.yml`: 16 pytest checks (page metadata, scanned PDF errors, SHA-256 deduplication, filter isolation, citation stripping, refusals, API endpoints, and eval regression) plus CI.
+- `frontend/`: React + Vite study workspace with subject/document filters, starter questions, clickable `[doc, p.N]` citations with expandable source passages, refusal cards, and PDF upload.
+
+## Frontend (React + Vite)
+
+Start the FastAPI backend on port `8000` and run the Vite dev server (proxies `/api/*` to `http://127.0.0.1:8000`):
+
+```bash
+uvicorn app.main:app --reload
+cd frontend
+pnpm install --allow-build=esbuild
+pnpm run dev
+```
+
+To build for production:
+
+```bash
+cd frontend && pnpm run build
+```
 
 ## Evaluation Snapshot (`REFUSAL_THRESHOLD=0.14`)
 
