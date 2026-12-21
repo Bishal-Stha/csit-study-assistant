@@ -37,11 +37,18 @@ class StudyAssistantState:
         self.chunks: list[dict[str, Any]] = []
         self.manifest: dict[str, Any] = {}
         self.retriever: BaseRetriever = build_retriever(settings.retriever_backend)
+        self._ready = False
 
     def reload(self) -> None:
         self.chunks, self.manifest = load_store(self.settings)
         self.retriever = build_retriever(self.settings.retriever_backend)
         self.retriever.fit(self.chunks)
+        self._ready = True
+
+    def ensure_ready(self) -> None:
+        if not self._ready:
+            ensure_sample_index(self.settings)
+            self.reload()
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -50,8 +57,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI):
-        ensure_sample_index(active_settings)
-        state.reload()
+        state.ensure_ready()
         yield
 
     app = FastAPI(
@@ -72,6 +78,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health")
     def health() -> dict[str, Any]:
+        state.ensure_ready()
         return {
             "status": "ok",
             "retriever_version": state.retriever.backend_name,
@@ -84,6 +91,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/documents")
     def list_documents() -> dict[str, Any]:
+        state.ensure_ready()
         docs = state.manifest.get("documents", [])
         subjects = sorted({d["subject"] for d in docs})
         return {
@@ -101,6 +109,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         file: UploadFile = File(...),
         subject: str | None = Form(default=None),
     ) -> dict[str, Any]:
+        state.ensure_ready()
         filename = Path(file.filename or "").name
         if not filename.lower().endswith(".pdf"):
             raise HTTPException(status_code=400, detail="Only .pdf files are supported.")
@@ -135,6 +144,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.post("/ask")
     def ask_question(payload: AskRequest) -> dict[str, Any]:
+        state.ensure_ready()
         top_k = payload.top_k or active_settings.default_top_k
         retrieved = state.retriever.retrieve(
             query=payload.question,

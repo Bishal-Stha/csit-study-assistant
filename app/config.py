@@ -60,8 +60,16 @@ def load_settings() -> Settings:
     )
     origins = tuple(o.strip() for o in raw_origins.split(",") if o.strip())
 
+    raw_data_dir = os.getenv("DATA_DIR")
+    if raw_data_dir:
+        data_dir = _resolve_path(raw_data_dir)
+    elif os.getenv("VERCEL"):
+        data_dir = Path("/tmp/csit-study-assistant-data")
+    else:
+        data_dir = _resolve_path("data")
+
     return Settings(
-        data_dir=_resolve_path(os.getenv("DATA_DIR", "data")),
+        data_dir=data_dir,
         samples_dir=_resolve_path(os.getenv("SAMPLES_DIR", "samples")),
         auto_ingest_samples=_parse_bool(os.getenv("AUTO_INGEST_SAMPLES"), True),
         default_top_k=int(os.getenv("DEFAULT_TOP_K", "4")),

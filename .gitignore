@@ -31,3 +31,6 @@ dist/
 .vscode/
 .idea/
 *.log
+
+# Vercel
+.vercel/
