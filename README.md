@@ -2,23 +2,32 @@
 
 A course-notes Q&A assistant built for BSc. CSIT study material. It retrieves page-scoped passages from uploaded PDF notes, cites exact pages as `[doc, p.N]`, verifies every citation against the retrieved set, and refuses questions that are not supported by the provided notes.
 
-## Current Modules
+## Architecture & Modules
 
 - `scripts/generate_sample_pdfs.py`: generates two self-authored sample PDFs (`OS_Notes_Sample.pdf`, 6 pages; `DBMS_Notes_Sample.pdf`, 5 pages).
 - `app/ingest.py`: per-page PDF extraction, intra-page chunking, SHA-256 deduplication, scanned/empty PDF rejection, and atomic JSON index/manifest persistence.
-- `app/retrieve.py`: blended word (1-2 gram) + `char_wb` (3-5 gram) TF-IDF cosine retriever with subject/document filters and an optional `SentenceTransformerRetriever` hook.
+- `app/retrieve.py`: blended word (1–2 gram) + `char_wb` (3–5 gram) TF-IDF cosine retriever with subject/document filters and an optional `SentenceTransformerRetriever` hook.
 - `app/answer.py`: refusal threshold gate, deterministic grounded extractive responder (default) plus optional Ollama/OpenAI-compatible endpoint support, and `verify_citations` post-checker.
 - `app/main.py`: FastAPI endpoints (`GET /health`, `GET /documents`, `POST /ingest`, `POST /ask`).
+- `frontend/`: React + Vite study workspace with subject/document filters, starter questions, clickable `[doc, p.N]` citations with expandable source passages, refusal cards, and PDF upload.
 - `eval/questions.jsonl` & `eval/run_eval.py`: 36-question evaluation set (24 in-scope, 12 out-of-scope) with refusal threshold sweep saving `eval/results.json` and `eval/results.txt`.
 - `tests/` & `.github/workflows/ci.yml`: 16 pytest checks (page metadata, scanned PDF errors, SHA-256 deduplication, filter isolation, citation stripping, refusals, API endpoints, and eval regression) plus CI.
-- `frontend/`: React + Vite study workspace with subject/document filters, starter questions, clickable `[doc, p.N]` citations with expandable source passages, refusal cards, and PDF upload.
 
-## Frontend (React + Vite)
+## Quickstart
+
+### Backend (FastAPI)
+
+```bash
+pip install -r requirements.txt
+python scripts/generate_sample_pdfs.py
+uvicorn app.main:app --reload
+```
+
+### Frontend (React + Vite)
 
 Start the FastAPI backend on port `8000` and run the Vite dev server (proxies `/api/*` to `http://127.0.0.1:8000`):
 
 ```bash
-uvicorn app.main:app --reload
 cd frontend
 pnpm install --allow-build=esbuild
 pnpm run dev
@@ -30,14 +39,45 @@ To build for production:
 cd frontend && pnpm run build
 ```
 
-## Evaluation Snapshot (`REFUSAL_THRESHOLD=0.14`)
+## Extractive Default vs. Optional LLM Mode
 
-- Citation accuracy (answered in-scope): 23/23 (100.0%)
-- In-scope answer hit rate: 20/24 (83.3%)
-- Out-of-scope refusal recall: 11/12 (91.7%)
-- False refusal rate: 1/24 (4.2%)
-- Invalid/hallucinated citations: 0
+By default (`LLM_MODE=extractive`), the assistant uses a deterministic, sentence-level extractive responder grounded strictly in the retrieved page chunks. This avoids external API dependencies, keeps latency low, and guarantees zero paraphrased hallucinations, though answers read as stitched source sentences rather than conversational prose.
+
+You can optionally point `LLM_MODE` to an Ollama or OpenAI-compatible endpoint (see `.env.example`) for synthesized prose answers. Regardless of mode, `verify_citations` strips any `[doc, p.N]` tag not present in the retrieved chunk set, and unreachable LLM endpoints fall back gracefully to extractive mode with a warning.
+
+## Tests & Coverage
+
+Measured via `pytest -v --cov=app`:
+
+- **16 passed** in 3.78s (`80%` total coverage across 541 statements in `app/`).
+
+## Evaluation Results (`eval/run_eval.py`)
+
+Evaluated on the 36-question benchmark (24 in-scope, 12 out-of-scope) over `OS_Notes_Sample.pdf` and `DBMS_Notes_Sample.pdf` (2 docs, 11 pages, 34 chunks) using `tfidf-word+charwb-v1` in `extractive` mode.
+
+### Active Threshold (`REFUSAL_THRESHOLD=0.14`)
+
+- **Citation accuracy (answered in-scope):** 23/23 (100.0%)
+- **In-scope answer hit rate:** 20/24 (83.3%)
+- **Out-of-scope refusal recall:** 11/12 (91.7%)
+- **False refusal rate:** 1/24 (4.2%)
+- **Invalid/hallucinated citations:** 0
+
+### Threshold Sweep
+
+| Threshold | In-Scope Hit | Citation Acc | OOS Refusal | False Refusal | Invalid Citations | Harmonic Score |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.06 | 87.5% | 100.0% | 41.7% | 0.0% | 0 | 0.565 |
+| 0.08 | 87.5% | 100.0% | 50.0% | 0.0% | 0 | 0.636 |
+| 0.10 | 83.3% | 100.0% | 66.7% | 4.2% | 0 | 0.741 |
+| 0.12 | 83.3% | 100.0% | 83.3% | 4.2% | 0 | 0.833 |
+| **0.14** | **83.3%** | **100.0%** | **91.7%** | **4.2%** | **0** | **0.873** |
+| 0.16 | 83.3% | 100.0% | 91.7% | 4.2% | 0 | 0.873 |
+| 0.18 | 79.2% | 100.0% | 91.7% | 8.3% | 0 | 0.850 |
+| 0.20 | 75.0% | 100.0% | 100.0% | 16.7% | 0 | 0.857 |
+| 0.22 | 70.8% | 100.0% | 100.0% | 20.8% | 0 | 0.829 |
+| 0.25 | 62.5% | 100.0% | 100.0% | 29.2% | 0 | 0.769 |
 
 ## Corpus Rights
 
-Only original, self-authored sample PDFs are stored in this repository. No copyrighted textbooks or third-party lecture slides are included.
+Only original, self-authored sample PDFs (`samples/OS_Notes_Sample.pdf` and `samples/DBMS_Notes_Sample.pdf`, generated by `scripts/generate_sample_pdfs.py`) are stored in this repository. No copyrighted textbooks or third-party lecture slides are included.
